@@ -1,0 +1,18 @@
+ const data=require('../data')
+ const  User=require('../Models/userModel')
+
+const seedUser=async(req,res,next)=>{
+    try {
+        await User.deleteMany({});
+
+        const users=await User.insertMany(data.users)
+        
+        return res.status(200).json(users)
+
+        
+    } catch (error) {
+        next(error)
+    }
+}
+
+module.exports={seedUser}
